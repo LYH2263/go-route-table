@@ -24,7 +24,9 @@ func (t *Table) Insert(pattern, name string) {
 }
 
 func (t *Table) Lookup(path string) (string, bool) {
-	// BUG: 空表时 root 为 nil，直接解引用
+	if t.root == nil {
+		return "", false
+	}
 	n := t.root
 	for _, ch := range path {
 		n = n.kids[ch]
